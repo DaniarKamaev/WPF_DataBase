@@ -1,0 +1,38 @@
+﻿<UserControl x:Class="WpfApp1.UsersView"
+             xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+             xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006" 
+             xmlns:d="http://schemas.microsoft.com/expression/blend/2008" 
+             xmlns:local="clr-namespace:WpfApp1"
+             mc:Ignorable="d" 
+             d:DesignHeight="450" d:DesignWidth="800">
+    <Grid>
+        <Grid.RowDefinitions>
+            <RowDefinition Height="Auto"/>
+            <RowDefinition Height="*"/>
+        </Grid.RowDefinitions>
+
+        <StackPanel Grid.Row="0" Orientation="Horizontal" Margin="10">
+            <Button Content="Добавить пользователя" Click="AddUserButton_Click"
+                    Height="30" Width="150" Margin="0,0,10,0"/>
+            <Button Content="Обновить" Click="RefreshButton_Click"
+                    Width="80" Height="30" Margin="0,0,350,0"/>
+            <TextBox Text="{Binding delId}" Height="30" Width="100" Margin="0,0,5,0"/>
+            <Button Content="Удалить" Click="DeleteButton_Click"
+                    Width="70" Height="30"/>
+        </StackPanel>
+        <DataGrid Grid.Row="1" Margin="10" AutoGenerateColumns="False"
+                  ItemsSource="{Binding Users}"
+                  IsReadOnly="True"
+                  SelectionMode="Single"
+                  x:Name="UsersDataGrid">
+            <DataGrid.Columns>
+                <DataGridTextColumn Header="ID" Binding="{Binding Id}" Width="50"/>
+                <DataGridTextColumn Header="Имя" Binding="{Binding FirstName}" Width="100"/>
+                <DataGridTextColumn Header="Фамилия" Binding="{Binding LastName}" Width="100"/>
+                <DataGridTextColumn Header="Email" Binding="{Binding Email}" Width="200"/>
+                <DataGridTextColumn Header="Возраст" Binding="{Binding Age}" Width="60"/>
+            </DataGrid.Columns>
+        </DataGrid>
+    </Grid>
+</UserControl>
